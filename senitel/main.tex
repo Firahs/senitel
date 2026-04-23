@@ -1,0 +1,1806 @@
+% ============================================================
+% Senitel — Professional Project Report
+% Islamic University, Kushtia
+% Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---- Packages ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                    % Times New Roman style
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{pdfpages}
+\usepackage[backend=bibtex,style=ieee,sorting=none]{biblatex}
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, decorations.markings}
+\pgfplotsset{compat=1.18}
+
+% ---- Color Definitions ----
+\definecolor{iugreen}{RGB}{0,100,60}
+\definecolor{darkblue}{RGB}{0,51,102}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{200,200,200}
+\definecolor{keyword}{RGB}{0,0,180}
+\definecolor{comment}{RGB}{0,128,0}
+\definecolor{string}{RGB}{163,21,21}
+
+% ---- Hyperref Setup ----
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    citecolor=darkblue,
+    urlcolor=darkblue,
+    bookmarksopen=true,
+    pdfauthor={Senitel Team},
+    pdftitle={Senitel - An Intrusion Detection and Prevention System},
+}
+
+% ---- Code Listing Style ----
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{keyword}\bfseries,
+    commentstyle=\color{comment}\itshape,
+    stringstyle=\color{string},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=t,
+    aboveskip=10pt,
+    belowskip=10pt,
+    xleftmargin=15pt,
+    framexleftmargin=15pt,
+}
+\lstset{style=codestyle}
+
+\lstdefinestyle{bashstyle}{
+    style=codestyle,
+    language=bash,
+    morekeywords={sudo,systemctl,suricata,iptables,fail2ban,senitel},
+}
+
+\lstdefinestyle{pythonstyle}{
+    style=codestyle,
+    language=Python,
+    morekeywords={self,True,False,None,as,with,yield,async,await},
+}
+
+% ---- Caption Setup ----
+\captionsetup{
+    font={small},
+    labelfont={bf},
+    justification=centering,
+    skip=8pt,
+}
+\captionsetup[lstlisting]{position=top, skip=5pt}
+
+% ---- Header/Footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\textit{Senitel}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---- Chapter/Section Formatting ----
+\titleformat{\chapter}[display]
+    {\normalfont\LARGE\bfseries}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ---- Line Spacing ----
+\onehalfspacing
+
+% ---- Placeholder Command ----
+\newcommand{\screenshotplaceholder}[2]{%
+    \begin{figure}[H]
+        \centering
+        \fbox{\begin{minipage}{0.85\textwidth}
+            \centering
+            \vspace{3cm}
+            {\Large\color{gray}\textit{Screenshot Placeholder}}\\[10pt]
+            {\normalsize\color{gray}#2}
+            \vspace{3cm}
+        \end{minipage}}
+        \caption{#1}
+    \end{figure}
+}
+
+% ---- Bibliography ----
+\addbibresource{references.bib}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+    \begin{center}
+        \vspace*{0.3cm}
+
+        {\large\textbf{ISLAMIC UNIVERSITY, BANGLADESH}}\\[3pt]
+        {\normalsize Department of Computer Science and Engineering}\\[12pt]
+
+        % University Logo Placeholder
+        \fbox{\begin{minipage}{2.5cm}
+            \centering\vspace{0.5cm}
+            {\small\color{gray}University\\Logo}
+            \vspace{0.5cm}
+        \end{minipage}}\\[15pt]
+
+        \rule{\textwidth}{1.5pt}\\[8pt]
+        {\LARGE\textbf{Senitel}}\\[6pt]
+        {\Large\textbf{An Intrusion Detection and Prevention System}}\\[4pt]
+        {\large\textit{Portable Network Threat Detection and Telegram-Based\\Automated Incident Response}}\\[8pt]
+        \rule{\textwidth}{1.5pt}\\[18pt]
+        {\normalsize A Project Report Submitted in Partial Fulfillment of the\\
+        Requirements for the Degree of\\[4pt]
+        \textbf{Bachelor of Science in Computer Science and Engineering}}\\[20pt]
+
+        % Supervisor — Centered
+        \textbf{SUPERVISED BY:}\\[6pt]
+        \textit{Md. Ibrahim Abdullah}\\
+        Professor\\
+        Department of Computer Science and Engineering\\
+        Islamic University, Bangladesh\\[20pt]
+
+        % Two students — Side by Side
+        \textbf{SUBMITTED BY:}\\[8pt]
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushleft}
+                \textit{Md. Sakhawat Hossain}\\
+                Roll: 2014022\\
+                Reg. No.: 1088\\
+                Session: 2020--2021\\
+                Department of CSE\\
+                Islamic University, Bangladesh
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushright}
+                \textit{Md. Shorif Mia}\\
+                Roll: 2014019\\
+                Reg. No.: 1085\\
+                Session: 2020--2021\\
+                Department of CSE\\
+                Islamic University, Bangladesh
+            \end{flushright}
+        \end{minipage}
+
+        \vfill
+        {\normalsize\textbf{April 2026}}
+    \end{center}
+\end{titlepage}
+
+% ============================================================
+% DECLARATION PAGE
+% ============================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\Large\textbf{DECLARATION}}\\[20pt]
+\end{center}
+
+We hereby declare that the project work entitled \textbf{``Senitel --- An Intrusion Detection and Prevention System''} submitted to the Department of Computer Science and Engineering, Islamic University, Bangladesh, is a record of original work done by us under the guidance of our supervisor. This project has not been submitted to any other university or institution for the award of any degree or diploma.
+
+\vspace{40pt}
+\begin{minipage}[t]{0.45\textwidth}
+    \begin{flushleft}
+        \rule{5cm}{0.4pt}\\
+        \textit{Md. Sakhawat Hossain}\\
+        Roll: 2014022, Reg. No.: 1088\\
+        Session: 2020--2021\\
+        Department of CSE\\
+        Islamic University, Bangladesh
+    \end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \begin{flushright}
+        \rule{5cm}{0.4pt}\\
+        \textit{Md. Shorif Mia}\\
+        Roll: 2014019, Reg. No.: 1085\\
+        Session: 2020--2021\\
+        Department of CSE\\
+        Islamic University, Bangladesh
+    \end{flushright}
+\end{minipage}
+
+\vspace{30pt}
+\noindent Date: \rule{4cm}{0.4pt}\\
+Place: Kushtia, Bangladesh
+
+% ============================================================
+% CERTIFICATE PAGE
+% ============================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\Large\textbf{CERTIFICATE}}\\[20pt]
+\end{center}
+
+This is to certify that the project work entitled \textbf{``Senitel --- An Intrusion Detection and Prevention System''} submitted by \textit{Md. Sakhawat Hossain} (Roll: 2014022, Reg. No.: 1088) and \textit{Md. Shorif Mia} (Roll: 2014019, Reg. No.: 1085), Session: 2020--2021, to the Department of Computer Science and Engineering, Islamic University, Bangladesh, for the partial fulfillment of the requirements for the degree of \textbf{Bachelor of Science in Computer Science and Engineering}, is a bonafide record of the work carried out under my supervision and guidance.
+
+\vspace{60pt}
+\begin{flushleft}
+    \rule{6cm}{0.4pt}\\
+    \textit{Md. Ibrahim Abdullah}\\
+    Professor\\
+    Department of Computer Science and Engineering\\
+    Islamic University, Bangladesh
+\end{flushleft}
+
+% ============================================================
+% ACKNOWLEDGMENT
+% ============================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\Large\textbf{ACKNOWLEDGMENT}}\\[20pt]
+\end{center}
+
+We would like to express our sincere gratitude to our supervisor for the continuous support, guidance, and encouragement throughout the development of this project. Their expertise in cybersecurity and network systems was invaluable in shaping the direction of the Senitel system.
+
+We are grateful to the Department of Computer Science and Engineering, Islamic University, Bangladesh, for providing the academic environment and resources necessary for this research work.
+
+We also extend our thanks to the open-source communities behind Suricata, fail2ban, and the Telegram Bot API, whose robust tools made this project technically feasible.
+
+Finally, we thank our families and friends for their moral support and patience during the development phase.
+
+\vspace{40pt}
+\begin{minipage}[t]{0.45\textwidth}
+    \begin{flushleft}
+        \textit{Md. Sakhawat Hossain}\\
+        Roll: 2014022
+    \end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \begin{flushright}
+        \textit{Md. Shorif Mia}\\
+        Roll: 2014019
+    \end{flushright}
+\end{minipage}
+\vspace{10pt}
+\begin{center}
+    April 2026
+\end{center}
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\Large\textbf{ABSTRACT}}\\[20pt]
+\end{center}
+
+Senitel is a portable network defense system designed to detect suspicious network traffic, alert operators in real time through the Telegram messaging platform, and apply automated host-level blocking for repeated attacker behavior. The system is developed for deployment on Ubuntu-based hosts, including both bare-metal installations and virtual machines.
+
+The system integrates the Suricata IDS/IPS engine operating in passive \texttt{af-packet} capture mode with 26~custom detection signatures covering port scans, brute-force attacks, SQL injection, cross-site scripting, directory traversal, command injection, ICMP floods, malware command-and-control ports, and known CVE exploits (Log4Shell, Shellshock). A Python-based monitor service processes Suricata's JSON event stream (\texttt{eve.json}), applies severity filtering and alert batching, and automatically blocks source IPs exceeding a configurable threshold using \texttt{iptables} firewall rules. A complementary \texttt{fail2ban} jail provides an independent secondary blocking layer for defense-in-depth enforcement.
+
+The Telegram bot interface provides 14~remote administration commands enabling operators to view system status, inspect recent alerts, manage blocked IPs, reload detection rules, perform health checks, and control service lifecycles---all from a mobile device.
+
+The final architecture adopts an IDS-first deployment model where Suricata passively monitors traffic while post-detection enforcement handles blocking. This design ensures reliable operation without risking control-plane lockouts. The system is accompanied by a fully automated 676-line installation script that configures all components from a single command, enabling rapid and repeatable deployment.
+
+\vspace{10pt}
+\noindent\textbf{Keywords:} Intrusion Detection System, Suricata, Telegram Bot, Network Security, iptables, fail2ban, Automated Incident Response, Ubuntu
+
+% ============================================================
+% FRONT MATTER (Roman Numerals)
+% ============================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+\lstlistoflistings
+
+% ============================================================
+% MAIN MATTER (Arabic Numerals)
+% ============================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+
+\section{Background}
+The rapid growth of internet-connected systems has led to an exponential increase in cyber threats targeting organizational networks and individual computing environments. According to the 2025 IBM X-Force Threat Intelligence Index, the frequency and sophistication of network-based attacks---including port scans, brute-force attacks, SQL injection, and exploitation of known vulnerabilities---continue to rise year over year.
+
+Intrusion Detection Systems (IDS) and Intrusion Prevention Systems (IPS) serve as critical defensive layers in modern cybersecurity architectures. An IDS passively monitors network traffic and generates alerts when suspicious patterns are detected, while an IPS can actively block malicious traffic in real time. The effectiveness of these systems depends on the quality of detection signatures, the reliability of the enforcement mechanism, and the operator's ability to respond to incidents promptly.
+
+In both enterprise and academic environments, the need for practical, hands-on cybersecurity solutions has driven demand for portable, repeatable security monitoring tools that can be deployed quickly on production or development hosts. Such systems must balance detection accuracy with operational stability, particularly when remote monitoring channels share the same network path as the traffic under inspection.
+
+\section{Problem Statement}
+Existing open-source IDS/IPS solutions such as Snort and Suricata provide powerful detection capabilities but require significant manual configuration, lack integrated remote alerting mechanisms, and do not provide operator-friendly mobile interfaces for incident management. Configuring inline IPS enforcement introduces additional complexity, including the risk of control-plane lockouts when the monitoring infrastructure shares the network path with the defensive mechanism.
+
+Specifically, the following challenges were identified:
+\begin{enumerate}[label=\arabic*., leftmargin=2cm]
+    \item No integrated real-time mobile notification system for network alerts.
+    \item Manual IP blocking and unblocking workflows are error-prone and slow.
+    \item Inline IPS enforcement can lock out remote administration channels when monitoring traffic shares the network path.
+    \item Deployments require repeatable, portable setup procedures across different machines.
+    \item Existing tools lack threshold-based automatic blocking with configurable ban expiry.
+\end{enumerate}
+
+\section{Motivation}
+The primary motivation for the Senitel project emerged from practical challenges encountered during cybersecurity research and network defense exercises. We identified the need for a system that could:
+
+\begin{itemize}[leftmargin=2cm]
+    \item Provide instant mobile notifications when network attacks are detected.
+    \item Automatically block repeat offenders without manual intervention.
+    \item Allow remote administration from a mobile device via familiar messaging platforms.
+    \item Deploy reliably and reproducibly on Ubuntu-based hosts, whether bare-metal or virtualized.
+    \item Avoid self-lockout scenarios common in inline IPS configurations.
+\end{itemize}
+
+Telegram was chosen as the notification and control platform due to its free Bot API, strong mobile client support, end-to-end encrypted messaging, and inline keyboard capabilities for interactive command interfaces.
+
+\section{Aim and Objectives}
+
+\subsection{Aim}
+To design and implement a portable, automated network intrusion detection and response system with real-time Telegram-based operator notification and remote administration capabilities, deployable on Ubuntu-based environments.
+
+\subsection{Objectives}
+\begin{enumerate}[label=\arabic*., leftmargin=2cm]
+    \item Deploy the Suricata IDS engine with both community and custom detection signatures for comprehensive threat coverage.
+    \item Develop a real-time alert monitoring service that processes Suricata events, applies intelligent batching, and sends concise notifications to Telegram.
+    \item Implement threshold-based automatic IP blocking with configurable ban duration and automated expiry.
+    \item Create an interactive Telegram bot providing 14~administration commands with inline keyboard navigation.
+    \item Integrate fail2ban as a secondary blocking layer for defense-in-depth enforcement.
+    \item Design a fully automated installation script enabling single-command deployment on fresh Ubuntu systems.
+    \item Ensure system stability by adopting an IDS-first architecture that avoids control-plane lockouts.
+\end{enumerate}
+
+\section{Scope of the Project}
+The scope of Senitel is defined as follows:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{In Scope:} Network traffic detection via Suricata af-packet mode; custom signature development for 10~attack categories; real-time Telegram alerting with batching; automated iptables-based blocking; fail2ban integration; systemd service management; GeoIP attacker geolocation; automated setup script; deployment on Ubuntu hosts (physical or virtual).
+    \item \textbf{Out of Scope:} Full inline IPS enforcement (disabled by design for stability); deep packet inspection of encrypted TLS traffic; distributed multi-sensor deployment; web-based dashboard interface.
+\end{itemize}
+
+\section{Methodology}
+The development of Senitel followed an iterative, prototype-driven methodology:
+
+\begin{enumerate}[label=\textbf{Phase \arabic*:}, leftmargin=3cm]
+    \item \textbf{Requirements Analysis} --- Identification of detection requirements, operator workflow needs, and deployment constraints.
+    \item \textbf{Architecture Design} --- Design of the IDS-first pipeline with separate detection, monitoring, alerting, and blocking components.
+    \item \textbf{Prototype Development} --- Initial implementation with inline IPS mode and basic Telegram alerting.
+    \item \textbf{Testing and Evaluation} --- Systematic attack simulation revealing control-plane instability in inline mode.
+    \item \textbf{Architecture Redesign} --- Migration to passive af-packet IDS mode with post-detection blocking.
+    \item \textbf{Refinement and Hardening} --- Alert batching, self-host protection, GeoIP integration, service health monitoring, and installer automation.
+    \item \textbf{Validation} --- Final deployment testing with comprehensive attack simulation and Telegram command verification.
+\end{enumerate}
+
+
+% ============================================================
+% CHAPTER 2: SYSTEM ANALYSIS AND FEASIBILITY
+% ============================================================
+\chapter{System Analysis and Feasibility}
+
+\section{Literature Review}
+Network intrusion detection has been an active area of research and development since the seminal work of Anderson~(1980) and Denning~(1987), who established the foundational concepts of audit trail analysis and statistical anomaly detection. Modern IDS/IPS systems have evolved into two primary categories:
+
+\textbf{Signature-Based Detection:} Systems like Snort and Suricata match network traffic against predefined rule patterns. These systems offer high accuracy for known threats but require continuous signature updates to address emerging attack vectors.
+
+\textbf{Anomaly-Based Detection:} Machine learning approaches detect deviations from baseline network behavior. While effective against zero-day threats, these systems suffer from higher false-positive rates and computational overhead.
+
+Suricata, developed by the Open Information Security Foundation (OISF), has emerged as the leading open-source IDS/IPS engine, offering multi-threaded performance, protocol-aware detection, and compatibility with the Emerging Threats (ET) Open ruleset containing over 65,000 signatures.
+
+\subsection{Existing Systems Comparison}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Existing IDS/IPS Solutions}
+    \label{tab:existing_comparison}
+    \begin{tabularx}{\textwidth}{l X X X X}
+        \toprule
+        \textbf{Feature} & \textbf{Snort} & \textbf{Suricata} & \textbf{OSSEC} & \textbf{Senitel} \\
+        \midrule
+        Detection Engine     & Signature & Signature & Log-based & Signature \\
+        Multi-threaded       & No        & Yes       & N/A       & Yes (Suricata) \\
+        Telegram Alerts      & No        & No        & No        & Yes \\
+        Auto-blocking        & No        & No        & Limited   & Yes \\
+        Mobile Admin         & No        & No        & No        & Yes (Telegram) \\
+        Portable Setup       & Manual    & Manual    & Manual    & Automated \\
+        Ban Expiry           & N/A       & N/A       & N/A       & Configurable \\
+        GeoIP Labeling       & Plugin    & Plugin    & No        & Built-in \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Proposed System}
+Senitel addresses the gaps identified in existing solutions by combining Suricata's detection engine with:
+\begin{itemize}[leftmargin=2cm]
+    \item A Python-based event processing pipeline with intelligent alert batching.
+    \item Threshold-based automated blocking with configurable ban duration and automatic expiry.
+    \item A full-featured Telegram bot interface with 14~commands and inline keyboard navigation.
+    \item A single-command automated deployment script for rapid provisioning on fresh Ubuntu hosts.
+\end{itemize}
+
+\section{Feasibility Analysis}
+
+\subsection{Technical Feasibility}
+All core technologies used in Senitel are mature, open-source, and well-documented:
+\begin{itemize}[leftmargin=2cm]
+    \item Suricata 7.x: Stable, multi-threaded IDS/IPS engine with active development.
+    \item Python 3.10+: Standard runtime on Ubuntu 22.04 LTS.
+    \item Telegram Bot API: Free, reliable, with comprehensive documentation.
+    \item iptables/netfilter: Standard Linux firewall interface with kernel-level performance.
+    \item fail2ban: Proven log-based banning framework.
+\end{itemize}
+
+\subsection{Operational Feasibility}
+The system is designed for operators with basic Linux and networking knowledge. The Telegram interface abstracts complex system administration tasks into simple chat commands, reducing the operational barrier significantly.
+
+\subsection{Economic Feasibility}
+Senitel uses exclusively free and open-source software. The only infrastructure requirement is an Ubuntu-based host---either a physical machine or a virtual machine hosted on free hypervisors such as VirtualBox or VMware Workstation Player.
+
+\section{Requirements Specification}
+
+\subsection{Functional Requirements}
+\begin{table}[H]
+    \centering
+    \caption{Functional Requirements}
+    \label{tab:func_req}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{ID} & \textbf{Priority} & \textbf{Requirement} \\
+        \midrule
+        FR-01 & High     & Detect network attacks using Suricata signatures \\
+        FR-02 & High     & Send real-time alerts to Telegram \\
+        FR-03 & High     & Auto-block IPs exceeding alert threshold \\
+        FR-04 & High     & Provide Telegram commands for status and management \\
+        FR-05 & Medium   & Batch multiple alerts into summary notifications \\
+        FR-06 & Medium   & Auto-expire bans after configurable duration \\
+        FR-07 & Medium   & GeoIP labeling of attacker IP addresses \\
+        FR-08 & Medium   & Health monitoring with automatic notifications \\
+        FR-09 & Low      & Inline keyboard buttons for quick navigation \\
+        FR-10 & Low      & Host CLI helper commands for demos \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Non-Functional Requirements}
+\begin{table}[H]
+    \centering
+    \caption{Non-Functional Requirements}
+    \label{tab:nonfunc_req}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{ID} & \textbf{Priority} & \textbf{Requirement} \\
+        \midrule
+        NFR-01 & High   & System must not cause network lockouts \\
+        NFR-02 & High   & Alert delivery latency under 10~seconds \\
+        NFR-03 & High   & Setup must complete in a single command \\
+        NFR-04 & Medium & Support Ubuntu 22.04 LTS and newer \\
+        NFR-05 & Medium & Config must persist across re-runs \\
+        NFR-06 & Low    & Monitor must resume from last log offset \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 3: THEORETICAL BACKGROUND
+% ============================================================
+\chapter{Theoretical Background}
+
+\section{Intrusion Detection Systems (IDS)}
+An Intrusion Detection System monitors network traffic or system activities for malicious behavior or policy violations. IDS systems are classified into two categories:
+
+\textbf{Network-based IDS (NIDS):} Monitors network traffic at strategic points, inspecting packets as they traverse the network. Suricata is a NIDS that operates by capturing raw packets from network interfaces.
+
+\textbf{Host-based IDS (HIDS):} Monitors system-level activities such as file integrity, log files, and process behavior. OSSEC is a representative HIDS.
+
+\subsection{IDS vs. IPS}
+\begin{table}[H]
+    \centering
+    \caption{IDS vs. IPS Comparison}
+    \label{tab:ids_vs_ips}
+    \begin{tabularx}{\textwidth}{l X X}
+        \toprule
+        \textbf{Aspect} & \textbf{IDS} & \textbf{IPS} \\
+        \midrule
+        Mode          & Passive (monitoring) & Active (inline) \\
+        Action        & Alert only           & Alert + Block \\
+        Placement     & Out-of-band (tap/mirror) & Inline (traffic path) \\
+        Risk          & No impact on traffic & May block legitimate traffic \\
+        Latency       & None added           & Adds processing latency \\
+        Failure Mode  & Alerts stop          & Traffic may stop \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Senitel adopts an IDS-first architecture where Suricata operates in passive \texttt{af-packet} mode, and blocking is performed post-detection by the monitor service via \texttt{iptables} rules. This hybrid approach provides the detection benefits of an IDS with the response capabilities of an IPS, without the inline failure risks.
+
+\section{Suricata IDS/IPS Engine}
+Suricata is an open-source, multi-threaded network threat detection engine developed by the Open Information Security Foundation (OISF). Key features include:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Multi-threaded Architecture:} Utilizes multiple CPU cores for parallel packet processing, achieving higher throughput than single-threaded alternatives.
+    \item \textbf{Protocol-Aware Detection:} Natively parses HTTP, TLS, DNS, SSH, FTP, and other protocols for deep content inspection.
+    \item \textbf{EVE JSON Logging:} Outputs structured JSON event logs (\texttt{eve.json}) enabling machine-readable downstream processing.
+    \item \textbf{Emerging Threats Rulesets:} Compatible with ET Open (65,000+ signatures) and ET Pro commercial rulesets.
+    \item \textbf{Capture Modes:} Supports \texttt{af-packet} (passive), \texttt{NFQUEUE} (inline), and \texttt{pcap} modes.
+\end{itemize}
+
+\subsection{Suricata Capture Modes: af-packet vs.\ NFQUEUE}
+Suricata supports multiple capture modes, each suited to different deployment scenarios:
+
+\textbf{af-packet Mode (Passive/IDS):} In \texttt{af-packet} mode, Suricata passively captures a copy of network traffic directly from the network interface using the Linux kernel's AF\_PACKET socket. Packets flow through the network stack normally and are delivered to their destination regardless of Suricata's analysis. This mode is ideal for monitoring and alerting because it introduces zero latency, does not affect network connectivity if Suricata crashes or restarts, and cannot cause control-plane lockouts. Senitel uses \texttt{af-packet} mode as its primary capture method.
+
+\textbf{NFQUEUE Mode (Inline/IPS):} In \texttt{NFQUEUE} mode, Suricata operates inline by intercepting packets through the Linux Netfilter framework before they reach their destination. Each packet is queued for inspection, and Suricata must explicitly accept or drop it. This enables true packet-level prevention---malicious packets can be dropped before reaching the target---but introduces significant operational risks: if Suricata stalls, crashes, or cannot process packets quickly enough, \emph{all} network traffic (including SSH sessions and Telegram API communication) is blocked, effectively locking out the operator.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Suricata Capture Modes}
+    \label{tab:capture_modes}
+    \begin{tabularx}{\textwidth}{l X X}
+        \toprule
+        \textbf{Aspect} & \textbf{af-packet (Passive)} & \textbf{NFQUEUE (Inline)} \\
+        \midrule
+        Operation     & Copies packets for analysis    & Intercepts packets before delivery \\
+        Blocking      & Post-detection (via iptables)  & In-flight (drop before delivery) \\
+        Failure Mode  & Detection stops; traffic flows  & All traffic stops \\
+        Latency       & None added                     & Per-packet processing delay \\
+        Lockout Risk  & None                           & High (operator lockout possible) \\
+        Best For      & Monitoring, alerting, IDS      & Strict inline prevention, IPS \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Senitel adopts \texttt{af-packet} mode for traffic capture and achieves blocking through post-detection \texttt{iptables} rules, combining passive monitoring reliability with active response capabilities.
+
+\subsection{Suricata Rule Syntax}
+Suricata rules follow a structured syntax:
+
+\begin{lstlisting}[style=bashstyle, caption={General Suricata Rule Syntax}, label={lst:rule_syntax}]
+action proto src_ip src_port -> dst_ip dst_port (options;)
+\end{lstlisting}
+
+Where:
+\begin{itemize}[leftmargin=2cm]
+    \item \texttt{action}: \texttt{alert}, \texttt{drop}, \texttt{pass}, or \texttt{reject}
+    \item \texttt{proto}: Protocol (\texttt{tcp}, \texttt{udp}, \texttt{icmp}, \texttt{http})
+    \item \texttt{options}: Content matches, thresholds, classtype, SID, and revision
+\end{itemize}
+
+\section{Netfilter and iptables}
+Netfilter is the Linux kernel framework for packet filtering, NAT, and network manipulation. \texttt{iptables} is the user-space command-line tool for configuring Netfilter rules.
+
+Senitel uses \texttt{iptables} to block attacker IPs by inserting DROP rules into the INPUT chain:
+
+\begin{lstlisting}[style=bashstyle, caption={iptables Blocking Rule}, label={lst:iptables_block}]
+iptables -I INPUT -s <attacker_ip> -j DROP
+\end{lstlisting}
+
+This rule instructs the kernel to silently discard all inbound packets from the specified source IP address, effectively severing the attacker's connection to the protected host.
+
+\section{fail2ban}
+fail2ban is a log-parsing daemon that monitors service log files for patterns indicating malicious activity and automatically bans offending IP addresses using firewall rules. In the Senitel architecture, fail2ban operates as an independent secondary blocking layer:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Filter:} A regex pattern matches \texttt{src\_ip} fields in Suricata's \texttt{eve.json}.
+    \item \textbf{Jail:} Configures thresholds (3~retries in 60s) and ban duration (1~hour).
+    \item \textbf{Action:} Executes \texttt{iptables-allports} to block the offending IP across all ports.
+\end{itemize}
+
+\section{Telegram Bot API}
+The Telegram Bot API provides a programmatic interface for creating automated chat bots. Key capabilities used by Senitel include:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Long Polling (\texttt{getUpdates}):} Efficient message retrieval without webhooks.
+    \item \textbf{HTML-formatted Messages:} Rich text formatting for structured alert notifications.
+    \item \textbf{Inline Keyboards:} Interactive button menus embedded within messages.
+    \item \textbf{Command Menu Registration (\texttt{setMyCommands}):} Auto-complete command suggestions in the Telegram client.
+\end{itemize}
+
+\section{GeoIP Geolocation}
+Senitel uses the MaxMind GeoLite2 Country database to resolve attacker IP addresses to geographic locations. The \texttt{geoip2} Python library provides lookups that return ISO country codes and country names, which are displayed alongside attacker IPs in alerts and reports with flag emoji representations.
+
+\section{Systemd Service Management}
+\texttt{systemd} is the init system and service manager for modern Linux distributions. Senitel deploys four managed services:
+
+\begin{table}[H]
+    \centering
+    \caption{Senitel Systemd Services}
+    \label{tab:systemd_services}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Service Unit} & \textbf{Process} & \textbf{Responsibility} \\
+        \midrule
+        \texttt{suricata.service}        & Suricata  & Packet capture and detection \\
+        \texttt{fail2ban.service}        & fail2ban  & Secondary log-based banning \\
+        \texttt{senitel-monitor.service}  & monitor.py & Alert processing and auto-blocking \\
+        \texttt{senitel-bot.service}      & bot.py     & Telegram command interface \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 4: DESIGN AND ARCHITECTURE
+% ============================================================
+\chapter{Design and Architecture}
+
+\section{System Architecture}
+The Senitel system follows a modular, layered architecture with clear separation between detection, processing, enforcement, and operator interface components.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.80, every node/.style={scale=0.80},
+        node distance=1.4cm and 2.0cm,
+        box/.style={draw, rounded corners=5pt, minimum width=3.5cm, minimum height=0.9cm, align=center, font=\small},
+        mainbox/.style={box, fill=blue!10, draw=darkblue, thick},
+        actionbox/.style={box, fill=red!10, draw=red!60!black},
+        databox/.style={box, fill=green!10, draw=green!50!black},
+        uibox/.style={box, fill=orange!10, draw=orange!60!black},
+        arrow/.style={-{Stealth[length=3mm]}, thick},
+    ]
+        % Nodes
+        \node[mainbox] (net) {Network Traffic\\(Bridged NIC)};
+        \node[mainbox, below=of net] (suri) {Suricata Engine\\(af-packet IDS mode)};
+        \node[databox, below=of suri] (eve) {eve.json\\(JSON Event Stream)};
+
+        \node[mainbox, below left=1.8cm and 1.5cm of eve] (mon) {Senitel Monitor\\(\texttt{monitor.py})};
+        \node[mainbox, below right=1.8cm and 1.5cm of eve] (bot) {Senitel Bot\\(\texttt{bot.py})};
+
+        \node[actionbox, below=1.4cm of mon] (block) {iptables DROP\\+ blocked\_ips.json};
+        \node[actionbox, left=1.0cm of block] (f2b) {fail2ban\\(suricata jail)};
+
+        \node[uibox, below=1.4cm of bot] (tg) {Telegram Bot API};
+        \node[uibox, below=1.4cm of tg] (phone) {Operator's Phone\\(Telegram App)};
+
+        % Common module — centered below mon and bot
+        \node[databox] (common) at ($(mon)!0.5!(bot) + (0,-2.8cm)$) {senitel\_common.py\\(Shared Library)};
+
+        % Arrows
+        \draw[arrow] (net) -- (suri);
+        \draw[arrow] (suri) -- (eve);
+        \draw[arrow] (eve) -- (mon);
+        \draw[arrow] (eve) -- (bot);
+        \draw[arrow] (mon) -- (block);
+        \draw[arrow] (eve.west) -| (f2b);
+        \draw[arrow] (mon.east) -- ++(0.5,0) |- (tg.west);
+        \draw[arrow] (bot) -- (tg);
+        \draw[arrow] (tg) -- (phone);
+        \draw[arrow, dashed] (phone) -- (tg);
+        \draw[arrow, dashed] (tg) -- (bot);
+
+        % Common connections
+        \draw[arrow, dotted, gray] (common) -- (mon);
+        \draw[arrow, dotted, gray] (common) -- (bot);
+    \end{tikzpicture}
+    \caption{Senitel System Architecture Diagram}
+    \label{fig:system_architecture}
+\end{figure}
+
+\section{Module Design}
+
+\subsection{Component Overview}
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        rootnode/.style={draw, rounded corners=6pt, fill=darkblue!20, draw=darkblue, thick, minimum width=3cm, minimum height=1cm, align=center, font=\large\bfseries},
+        modnode/.style={draw, rounded corners=5pt, fill=blue!15, draw=blue!60, thick, minimum width=2.4cm, minimum height=0.9cm, align=center, font=\small\bfseries},
+        leafnode/.style={draw, rounded corners=3pt, fill=blue!5, draw=blue!40, minimum width=2.4cm, minimum height=0.7cm, align=center, font=\small},
+        arrow/.style={-{Stealth[length=2mm]}, thick, darkblue!60},
+    ]
+        % Root
+        \node[rootnode] (root) at (0,0) {Senitel};
+
+        % Level 1 modules
+        \node[modnode] (det) at (-7.5,-2.5) {Detection};
+        \node[modnode] (mon) at (-4.5,-2.5) {Monitor};
+        \node[modnode] (bot) at (-1.5,-2.5) {Bot};
+        \node[modnode] (blk) at (1.5,-2.5) {Blocking};
+        \node[modnode] (ins) at (4.5,-2.5) {Installer};
+        \node[modnode] (cfg) at (7.5,-2.5) {Config};
+
+        % Arrows from root to modules
+        \draw[arrow] (root) -- (det);
+        \draw[arrow] (root) -- (mon);
+        \draw[arrow] (root) -- (bot);
+        \draw[arrow] (root) -- (blk);
+        \draw[arrow] (root) -- (ins);
+        \draw[arrow] (root) -- (cfg);
+
+        % Level 2 leaves — Detection
+        \node[leafnode] (d1) at (-9.5,-5) {Suricata};
+        \node[leafnode] (d2) at (-7.5,-5) {Custom Rules};
+        \node[leafnode] (d3) at (-5.5,-5) {ET Open};
+        \draw[arrow] (det) -- (d1);
+        \draw[arrow] (det) -- (d2);
+        \draw[arrow] (det) -- (d3);
+
+        % Level 2 leaves — Monitor
+        \node[leafnode] (m1) at (-6.2,-7) {Eve Parser};
+        \node[leafnode] (m2) at (-4.5,-7) {Batching};
+        \node[leafnode] (m3) at (-2.8,-7) {Auto-block};
+        \draw[arrow] (mon) -- (m1);
+        \draw[arrow] (mon) -- (m2);
+        \draw[arrow] (mon) -- (m3);
+
+        % Level 2 leaves — Bot
+        \node[leafnode] (b1) at (-3.2,-5) {Commands};
+        \node[leafnode] (b2) at (-1.5,-5) {Keyboards};
+        \node[leafnode] (b3) at (0.2,-5) {Health};
+        \draw[arrow] (bot) -- (b1);
+        \draw[arrow] (bot) -- (b2);
+        \draw[arrow] (bot) -- (b3);
+
+        % Level 2 leaves — Blocking
+        \node[leafnode] (k1) at (0.8,-7) {iptables};
+        \node[leafnode] (k2) at (2.5,-7) {fail2ban};
+        \draw[arrow] (blk) -- (k1);
+        \draw[arrow] (blk) -- (k2);
+
+        % Level 2 leaves — Installer
+        \node[leafnode] (i1) at (3.8,-5) {setup.sh};
+        \node[leafnode] (i2) at (5.5,-5) {CLI Tools};
+        \draw[arrow] (ins) -- (i1);
+        \draw[arrow] (ins) -- (i2);
+
+        % Level 2 leaves — Config
+        \node[leafnode] (c1) at (6.8,-7) {config.env};
+        \node[leafnode] (c2) at (8.5,-7) {Services};
+        \draw[arrow] (cfg) -- (c1);
+        \draw[arrow] (cfg) -- (c2);
+    \end{tikzpicture}%
+    }
+    \caption{Senitel Module Hierarchy}
+    \label{fig:module_mindmap}
+\end{figure}
+
+\subsection{Data Flow}
+The primary data flow in Senitel follows a linear detection-to-response pipeline:
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=0.7cm and 0.6cm,
+        flowbox/.style={draw, rounded corners=3pt, minimum width=3.2cm, minimum height=0.9cm, align=center, font=\small},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick},
+    ]
+        % Row 1: Detection pipeline
+        \node[flowbox, fill=blue!15] (s1) {Network Packet\\Captured};
+        \node[flowbox, fill=blue!15, right=of s1] (s2) {Suricata Rule\\Matching};
+        \node[flowbox, fill=green!15, right=of s2] (s3) {eve.json\\Event Written};
+        \node[flowbox, fill=orange!15, right=of s3] (s4) {Monitor\\Filters Event};
+
+        % Row 2: Processing pipeline
+        \node[flowbox, fill=orange!15, below=1cm of s1] (s5) {Severity \&\\Direction Check};
+        \node[flowbox, fill=orange!15, right=of s5] (s6) {Alert Count\\Incremented};
+        \node[flowbox, fill=red!15, right=of s6] (s7) {Threshold\\Exceeded?};
+        \node[flowbox, fill=red!20, right=of s7] (s8) {iptables\\DROP Rule};
+
+        % Row 3: Notification pipeline
+        \node[flowbox, fill=yellow!20, below=1cm of s5] (s9) {Batch Window\\Elapsed?};
+        \node[flowbox, fill=yellow!20, right=of s9] (s10) {Format Batch\\Summary};
+        \node[flowbox, fill=green!20, right=of s10] (s11) {Send to\\Telegram};
+
+        \draw[arrow] (s1) -- (s2);
+        \draw[arrow] (s2) -- (s3);
+        \draw[arrow] (s3) -- (s4);
+        \draw[arrow] (s4) |- (s5);
+        \draw[arrow] (s5) -- (s6);
+        \draw[arrow] (s6) -- (s7);
+        \draw[arrow] (s7) -- node[above, font=\scriptsize]{Yes} (s8);
+        \draw[arrow] (s6) |- (s9);
+        \draw[arrow] (s9) -- node[above, font=\scriptsize]{Yes} (s10);
+        \draw[arrow] (s10) -- (s11);
+    \end{tikzpicture}%
+    }
+    \caption{Senitel Alert Processing Data Flow}
+    \label{fig:data_flow}
+\end{figure}
+
+\section{Database Design}
+Senitel uses file-based persistence rather than a traditional database, optimizing for simplicity and portability.
+
+\begin{table}[H]
+    \centering
+    \caption{Data Persistence Files}
+    \label{tab:data_files}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{File} & \textbf{Format} & \textbf{Content} \\
+        \midrule
+        \texttt{config.env}         & Key=Value & Runtime configuration (tokens, paths, thresholds) \\
+        \texttt{blocked\_ips.json}  & JSON      & Blocked IP registry with ban/expiry timestamps \\
+        \texttt{monitor.offset}     & Plain text & Byte offset for eve.json resume \\
+        \texttt{eve.json}           & NDJSON    & Suricata event stream (alerts, stats, flow) \\
+        \texttt{bot.log}            & Text log  & Bot service log entries \\
+        \texttt{monitor.log}        & Text log  & Monitor service log entries \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Blocked IP JSON Schema}
+\begin{lstlisting}[style=codestyle, caption={Blocked IP Entry Schema (blocked\_ips.json)}, label={lst:blocked_schema}, language={}]
+{
+  "203.0.113.45": {
+    "banned_at": "2026-04-05T10:23:45Z",
+    "expires_at": 1743942225.0,
+    "reason": "threshold"
+  }
+}
+\end{lstlisting}
+
+\section{Security Architecture}
+Senitel implements multiple security layers:
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        layer/.style={draw, rounded corners, minimum width=10.5cm, minimum height=1cm, align=center, font=\small\bfseries},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick, gray},
+    ]
+        \node[layer, fill=red!15] (l1) at (0,0) {Layer 1: Suricata Detection (65,000+ ET Open + 26 Custom Rules)};
+        \node[layer, fill=orange!15] (l2) at (0,-1.5) {Layer 2: Senitel Monitor (Severity Filtering + Threshold Blocking)};
+        \node[layer, fill=yellow!15] (l3) at (0,-3.0) {Layer 3: fail2ban (Independent Log-Based Banning)};
+        \node[layer, fill=blue!10] (l4) at (0,-4.5) {Layer 4: iptables Netfilter (Kernel-Level Packet DROP)};
+        \node[layer, fill=green!10] (l5) at (0,-6.0) {Layer 5: Telegram Alerting + Operator Response};
+
+        \draw[arrow] (l1) -- (l2);
+        \draw[arrow] (l2) -- (l3);
+        \draw[arrow] (l3) -- (l4);
+        \draw[arrow] (l2) -- (l4);
+        \draw[arrow] (l2) -- (l5);
+    \end{tikzpicture}
+    \caption{Senitel Defense-in-Depth Security Architecture}
+    \label{fig:security_arch}
+\end{figure}
+
+\section{Activity Flow: Alert Processing}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.85, every node/.style={scale=0.85},
+        node distance=0.9cm,
+        startstop/.style={draw, rounded corners=10pt, minimum width=2.5cm, minimum height=0.7cm, align=center, fill=green!20, font=\footnotesize},
+        process/.style={draw, minimum width=2.8cm, minimum height=0.7cm, align=center, fill=blue!10, font=\footnotesize},
+        decision/.style={draw, diamond, aspect=2.5, minimum width=1.8cm, align=center, fill=yellow!20, font=\footnotesize},
+        io/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2.5cm, align=center, fill=orange!10, font=\footnotesize},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick},
+    ]
+        \node[startstop] (start) {Start: New eve.json line};
+        \node[process, below=of start] (parse) {Parse JSON event};
+        \node[decision, below=of parse] (isalert) {Alert or\\Drop event?};
+        \node[decision, below=1.1cm of isalert] (inbound) {Inbound to\\local IP?};
+        \node[decision, below=1.1cm of inbound] (sev) {Severity\\in filter?};
+        \node[process, below=of sev] (count) {Increment src\_ip count};
+        \node[decision, below=of count] (thresh) {Count $\geq$\\threshold?};
+        \node[process, right=1.8cm of thresh] (block) {Block IP\\(iptables)};
+        \node[process, below=of thresh] (batch) {Add to batch};
+        \node[decision, below=of batch] (window) {Batch window\\elapsed?};
+        \node[io, below=of window] (send) {Send to Telegram};
+        \node[startstop, below=of send] (end) {Wait for next line};
+
+        \draw[arrow] (start) -- (parse);
+        \draw[arrow] (parse) -- (isalert);
+        \draw[arrow] (isalert) -- node[right, font=\scriptsize]{Yes} (inbound);
+        \draw[arrow] (isalert.east) -- ++(1.2,0) node[above, font=\scriptsize]{No} |- (end);
+        \draw[arrow] (inbound) -- node[right, font=\scriptsize]{Yes} (sev);
+        \draw[arrow] (inbound.east) -- ++(1.2,0) node[above, font=\scriptsize]{No} |- (end);
+        \draw[arrow] (sev) -- node[right, font=\scriptsize]{Yes} (count);
+        \draw[arrow] (sev.east) -- ++(1.2,0) node[above, font=\scriptsize]{No} |- (end);
+        \draw[arrow] (count) -- (thresh);
+        \draw[arrow] (thresh) -- node[above, font=\scriptsize]{Yes} (block);
+        \draw[arrow] (thresh) -- node[right, font=\scriptsize]{No} (batch);
+        \draw[arrow] (block) |- (batch);
+        \draw[arrow] (batch) -- (window);
+        \draw[arrow] (window) -- node[right, font=\scriptsize]{Yes} (send);
+        \draw[arrow] (window.west) -- ++(-1.2,0) node[above, font=\scriptsize]{No} |- (end);
+        \draw[arrow] (send) -- (end);
+    \end{tikzpicture}
+    \caption{Alert Processing Activity Flow Diagram}
+    \label{fig:activity_flow}
+\end{figure}
+
+
+% ============================================================
+% CHAPTER 5: IMPLEMENTATION
+% ============================================================
+\chapter{Implementation}
+
+\section{Development Environment}
+\begin{table}[H]
+    \centering
+    \caption{Development Environment Specifications}
+    \label{tab:dev_env}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Component} & \textbf{Specification} \\
+        \midrule
+        Development Host    & Windows 10/11 \\
+        Deployment OS       & Ubuntu 22.04 LTS (64-bit), host or VM \\
+        Recommended RAM     & 2~GB minimum \\
+        Recommended CPU     & 2 cores minimum \\
+        Network Setup       & Bridged networking (direct connection to physical NIC) \\
+        Python Version      & 3.10+ \\
+        Suricata Version    & 7.x (PPA: \texttt{oisf/suricata-stable}) \\
+        Editor/IDE          & VS Code with Remote-SSH \\
+        Version Control     & Git \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Project File Structure}
+\begin{lstlisting}[style=codestyle, caption={Senitel Project Directory Structure}, label={lst:project_structure}, language={}]
+senitel/
+|-- setup.sh                  # Automated installer (676 lines)
+|-- bot.py                    # Telegram command bot (908 lines)
+|-- monitor.py                # Alert monitor service (416 lines)
+|-- senitel_common.py         # Shared library module (273 lines)
+|-- local.rules               # Custom Suricata rules (26 signatures)
+|-- requirements.txt          # Python dependencies
+|-- config/
+|   |-- suricata-bot.service      # systemd unit for bot
+|   |-- suricata-monitor.service  # systemd unit for monitor
+|   |-- suricata-filter.conf      # fail2ban filter regex
+|   +-- suricata-jail.conf        # fail2ban jail config
+|-- project-report.md         # Project report (markdown)
+|-- user-manual.md            # Operator manual
++-- deployment-guide.md       # Deployment guide
+\end{lstlisting}
+
+\section{Core Algorithm: Alert Processing Pipeline}
+The central algorithm in Senitel is the \texttt{read\_event\_stream()} function in \texttt{monitor.py}, which implements continuous event ingestion with batched alerting and threshold-based blocking.
+
+\begin{lstlisting}[style=pythonstyle, caption={Simplified Alert Processing Algorithm}, label={lst:core_algorithm}]
+def read_event_stream():
+    # Resume from saved byte offset
+    handle.seek(saved_offset)
+    batch = []
+    batch_started_at = None
+
+    while True:
+        line = handle.readline()
+        now = time.time()
+
+        if not line:
+            # Flush batch if window elapsed
+            if batch and (now - batch_started_at >= BATCH_WINDOW):
+                send_telegram(format_batch(batch))
+                batch = []
+            # Sweep expired bans every 30s
+            if now - last_sweep >= 30:
+                sweep_expired_bans()
+            time.sleep(0.3)
+            continue
+
+        event = parse_alert_line(line)
+        if not event:
+            continue
+
+        src_ip = event["src_ip"]
+        ip_alert_count[src_ip] += 1
+
+        # Auto-block if threshold exceeded
+        if ip_alert_count[src_ip] >= BLOCK_THRESHOLD:
+            block_ip(src_ip)  # iptables -I INPUT -s IP -j DROP
+            ip_alert_count[src_ip] = 0
+
+        batch.append(event)
+        write_offset(handle.tell())
+\end{lstlisting}
+
+\section{Alert Filtering Logic}
+The monitor applies multiple filtering stages to ensure only actionable alerts reach the operator:
+
+\begin{lstlisting}[style=pythonstyle, caption={Alert Filtering Implementation}, label={lst:alert_filter}]
+def parse_alert_line(line):
+    event = json.loads(line)
+
+    # Stage 1: Event type filter
+    if event["event_type"] not in {"alert", "drop"}:
+        return None
+
+    # Stage 2: Decoder noise suppression
+    if signature.startswith("SURICATA Ethertype unknown"):
+        return None
+
+    # Stage 3: Inbound-only filter
+    if dst_ip not in local_ipv4_addresses:
+        return None
+    if src_ip in local_ipv4_addresses:
+        return None
+
+    # Stage 4: Telegram self-alert suppression
+    if dst_ip in TELEGRAM_API_IPS:
+        return None
+
+    # Stage 5: Severity filter
+    if severity not in ALERT_SEVERITY:
+        return None
+
+    return event
+\end{lstlisting}
+
+\section{Telegram Bot Command Dispatch}
+The bot uses a text-based command dispatcher with inline keyboard callback handling:
+
+\begin{lstlisting}[style=pythonstyle, caption={Command Dispatch Architecture}, label={lst:dispatch}]
+def dispatch(text):
+    if text.startswith("/help"):    return cmd_help()
+    if text.startswith("/status"):  return cmd_status()
+    if text.startswith("/stats"):   return cmd_stats()
+    if text.startswith("/blocked"): return cmd_blocked()
+    if text.startswith("/unban"):
+        ip = text.split(maxsplit=1)[1]
+        return cmd_unban(ip)
+    if text.startswith("/recent"):       return cmd_recent()
+    if text.startswith("/topattackers"): return cmd_top_attackers()
+    if text.startswith("/reload"):       return cmd_reload()
+    if text.startswith("/test"):         return cmd_test()
+    if text.startswith("/health"):       return cmd_health()
+    # ... service lifecycle commands
+    return "Unknown command. Send /help."
+\end{lstlisting}
+
+\section{Custom Detection Rules}
+We developed twenty-six custom Suricata signatures covering 10~attack categories. Each rule uses the \texttt{drop} action for IPS compatibility while operating in IDS alert-only mode in the current deployment profile.
+
+\begin{table}[H]
+    \centering
+    \caption{Custom Suricata Rules Summary}
+    \label{tab:custom_rules}
+    \begin{tabularx}{\textwidth}{l l X l}
+        \toprule
+        \textbf{SID Range} & \textbf{Category} & \textbf{Detection Method} & \textbf{Count} \\
+        \midrule
+        9000001         & Port Scan        & SYN flag threshold (10/10s)        & 1 \\
+        9000002         & SSH Brute Force   & Connection threshold (5/60s)       & 1 \\
+        9000003         & FTP Brute Force   & USER content threshold (5/30s)     & 1 \\
+        9000004--07     & SQL Injection     & URI content match (UNION, OR, DROP, SLEEP) & 4 \\
+        9000008--10     & XSS Attack        & URI content match (script, onerror, javascript:) & 3 \\
+        9000011--12     & Dir.\ Traversal   & URI content match (../, /etc/passwd) & 2 \\
+        9000013--14     & Cmd Injection     & URI content match (;cat, ;wget)    & 2 \\
+        9000015--17     & Nmap Scans        & TCP flag patterns (SYN, NULL, XMAS) & 3 \\
+        9000018         & ICMP Flood        & ICMP threshold (50/5s)             & 1 \\
+        9000019--22     & Malware/C2 Ports  & Port match (4444, 1337, 31337, 5554) & 4 \\
+        9000023         & RDP Brute Force   & Port 3389 threshold (5/60s)        & 1 \\
+        9000024         & Telnet Brute Force& Port 23 threshold (5/30s)          & 1 \\
+        9000025         & Log4Shell CVE     & Content match (\$\{jndi:)          & 1 \\
+        9000026         & Shellshock CVE    & HTTP header match (() \{)          & 1 \\
+        \midrule
+        \multicolumn{3}{r}{\textbf{Total Custom Rules}} & \textbf{26} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Automated Installer Implementation}
+The \texttt{setup.sh} script (676~lines) automates the entire deployment in 9~sequential phases:
+
+\begin{table}[H]
+    \centering
+    \caption{Setup Script Execution Phases}
+    \label{tab:setup_phases}
+    \begin{tabularx}{\textwidth}{c l X}
+        \toprule
+        \textbf{Step} & \textbf{Phase} & \textbf{Actions} \\
+        \midrule
+        1 & System Dependencies  & \texttt{apt update/upgrade}, Python, iptables, curl \\
+        2 & Suricata Install     & PPA addition, package installation \\
+        3 & Suricata Config      & HOME\_NET, af-packet interface, rule registration \\
+        4 & fail2ban Setup       & Filter and jail configuration \\
+        5 & Script Deployment    & Copy Python files to \texttt{/opt/senitel/} \\
+        6 & Systemd Services     & Install and register service units \\
+        7 & Service Start        & Phased startup with Suricata readiness wait \\
+        8 & Firewall Cleanup     & Remove legacy inline-mode artifacts \\
+        9 & CLI Installation     & Install \texttt{senitel-start/stop/status/restart/watch/help} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Key installer features include:
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Config Persistence:} Detects existing \texttt{config.env} and offers field-level editing.
+    \item \textbf{Input Validation:} Regex validation for bot token and chat ID formats.
+    \item \textbf{Network Auto-Detection:} Automatically identifies the default interface, HOME\_NET subnet, and builds an IP whitelist.
+    \item \textbf{Phased Startup:} Waits up to 120s for Suricata engine initialization before starting dependent services.
+    \item \textbf{Clean Baseline:} Resets alert history and log offsets after setup for a fresh monitoring start.
+\end{itemize}
+
+\section{Shared Library (\texttt{senitel\_common.py})}
+The shared library provides common functions used by both the monitor and bot services:
+
+\begin{table}[H]
+    \centering
+    \caption{Key Functions in \texttt{senitel\_common.py}}
+    \label{tab:common_functions}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Function} & \textbf{Purpose} \\
+        \midrule
+        \texttt{load\_config()}          & Reads \texttt{config.env} with defaults and type coercion \\
+        \texttt{service\_status()}       & Queries systemd \texttt{is-active} for a service unit \\
+        \texttt{iptables\_add\_rule()}   & Inserts DROP rule via \texttt{iptables -I INPUT} \\
+        \texttt{iptables\_delete\_rule()}& Removes DROP rule via \texttt{iptables -D INPUT} \\
+        \texttt{lookup\_country\_label()}& GeoIP lookup returning flag emoji + country name \\
+        \texttt{load\_json\_file()}      & Safe JSON file reading with fallback default \\
+        \texttt{save\_json\_file()}      & Atomic JSON file writing with parent directory creation \\
+        \texttt{read\_offset() / write\_offset()} & File byte offset persistence for monitor resume \\
+        \texttt{escape\_html()}          & HTML entity escaping for Telegram message safety \\
+        \texttt{format\_duration()}      & Human-readable time formatting (e.g., ``2h 30m'') \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 6: TESTING AND VALIDATION
+% ============================================================
+\chapter{Testing and Validation}
+
+\section{Testing Methodology}
+We conducted testing in a controlled environment using an Ubuntu 22.04 host running Senitel as the monitored target and a separate Windows machine acting as the attack source. The two machines were connected via a bridged network to simulate realistic LAN-based attack scenarios.
+
+\section{Unit Testing}
+
+\subsection{Python Module Compilation}
+All Python modules were validated for syntax correctness:
+\begin{lstlisting}[style=bashstyle, caption={Python Syntax Validation}, label={lst:python_validate}]
+python3 -m py_compile senitel_common.py
+python3 -m py_compile monitor.py
+python3 -m py_compile bot.py
+# All modules compiled successfully with zero errors
+\end{lstlisting}
+
+\subsection{Suricata Rule Validation}
+Custom rules were validated using Suricata's built-in test mode:
+\begin{lstlisting}[style=bashstyle, caption={Suricata Rule Test}, label={lst:suricata_test}]
+sudo suricata -T -c /etc/suricata/suricata.yaml
+# Output: Configuration provided was successfully loaded.
+# 26 custom rules loaded from local.rules
+\end{lstlisting}
+
+\section{Integration Testing}
+
+\subsection{Attack Simulation Tools}
+The following tools were used from the Windows host to generate test traffic:
+
+\begin{table}[H]
+    \centering
+    \caption{Attack Simulation Matrix}
+    \label{tab:attack_sim}
+    \begin{tabularx}{\textwidth}{l l X l}
+        \toprule
+        \textbf{Attack Type} & \textbf{Tool} & \textbf{Command/Method} & \textbf{Expected SID} \\
+        \midrule
+        Port Scan           & Nmap    & \texttt{nmap -sS \textless{}target\textgreater{}}      & 9000001, 9000015 \\
+        NULL Scan           & Nmap    & \texttt{nmap -sN \textless{}target\textgreater{}}      & 9000016 \\
+        XMAS Scan           & Nmap    & \texttt{nmap -sX \textless{}target\textgreater{}}      & 9000017 \\
+        SSH Brute Force     & Hydra   & \texttt{hydra -l root -P wordlist ssh://\textless{}target\textgreater{}} & 9000002 \\
+        ICMP Flood          & hping3  & \texttt{hping3 --icmp --flood \textless{}target\textgreater{}} & 9000018 \\
+        SQL Injection       & curl    & \texttt{curl "http://\textless{}t\textgreater{}/?q=union+select"} & 9000004 \\
+        Metasploit Port     & nc      & \texttt{nc \textless{}target\textgreater{} 4444}        & 9000019 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{End-to-End Test Results}
+\begin{table}[H]
+    \centering
+    \caption{End-to-End Test Results}
+    \label{tab:e2e_results}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} X c c c c}
+        \toprule
+        \textbf{Test Case} & \textbf{Expected Outcome} & \textbf{Detected} & \textbf{Alerted} & \textbf{Blocked} & \textbf{Result} \\
+        \midrule
+        Nmap SYN Scan
+        & Suricata triggers SID~9000001 (PORT SCAN); monitor sends Telegram alert with source IP and signature name; attacker IP auto-blocked after 5 cumulative alerts
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        Nmap NULL Scan
+        & Suricata triggers SID~9000016 detecting packets with no TCP flags set; Telegram notification includes severity and flag details
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        Nmap XMAS Scan
+        & Suricata triggers SID~9000017 detecting FIN+PSH+URG flag combination; alert delivered to Telegram with ``XMAS'' label
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        SSH Brute Force
+        & Suricata triggers SID~9000002 after 5 SSH connection attempts within 60\,s; monitor auto-blocks source IP via iptables DROP rule; Telegram reports block action
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        ICMP Flood
+        & Suricata triggers SID~9000018 upon receiving 50+ ICMP echo requests within 5\,s; alert batched and sent as summary
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        Port 4444 Connect
+        & Suricata triggers SID~9000019 (Metasploit default port); Telegram alert shows ``Potential Malware/C2'' category
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        SQL Injection URL
+        & Suricata triggers SID~9000004 matching ``UNION+SELECT'' in HTTP URI; alert includes matched content snippet
+        & \checkmark & \checkmark & \checkmark & Pass \\
+        \texttt{/status} Cmd
+        & Bot responds with service states (Suricata: active, Monitor: active, Bot: active, fail2ban: active), total alert count, and number of currently blocked IPs
+        & N/A & N/A & N/A & Pass \\
+        \texttt{/blocked} Cmd
+        & Bot lists each blocked IP with ban timestamp, expiry countdown, and inline ``Unban'' keyboard buttons
+        & N/A & N/A & N/A & Pass \\
+        \texttt{/unban} Cmd
+        & Target IP removed from iptables INPUT chain, deleted from \texttt{blocked\_ips.json}, and unbanned in fail2ban; Telegram confirms removal
+        & N/A & N/A & N/A & Pass \\
+        Auto Ban Expiry
+        & After configured \texttt{BAN\_DURATION} (24\,h), monitor's sweep loop removes iptables rule and updates blocklist; no operator intervention needed
+        & N/A & N/A & \checkmark & Pass \\
+        Health Recovery
+        & When Suricata or monitor service stops, bot sends health-down alert within \texttt{HEALTH\_CHECK\_INTERVAL} (60\,s); sends recovery notification when service resumes
+        & N/A & \checkmark & N/A & Pass \\
+        Offset Resume
+        & After monitor service restart, it resumes reading \texttt{eve.json} from the saved byte offset; no duplicate alerts are re-processed
+        & N/A & \checkmark & N/A & Pass \\
+        Alert Batching
+        & During high-volume attacks, multiple alerts within the 5\,s batch window are consolidated into a single summary message showing alert count, unique signatures, and source IPs
+        & N/A & \checkmark & N/A & Pass \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Stability Testing}
+We validated the IDS-first architecture against known failure scenarios that can occur with inline IPS configurations:
+
+\begin{table}[H]
+    \centering
+    \caption{Stability Comparison: Inline IPS vs.\ Passive IDS Mode}
+    \label{tab:stability}
+    \begin{tabularx}{\textwidth}{X c c}
+        \toprule
+        \textbf{Scenario} & \textbf{Inline IPS Mode} & \textbf{af-packet IDS Mode} \\
+        \midrule
+        Suricata crash during scan       & Network lockout    & No impact on traffic \\
+        Bot token invalid                & Network lockout    & Detection continues \\
+        High alert volume (100+/min)     & Telegram timeouts  & Batched summaries \\
+        Suricata restart                 & Traffic interruption & Seamless (passive) \\
+        SSH connectivity during scan     & Intermittent loss  & Stable \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Browser and Platform Compatibility}
+We tested the Telegram bot on the following platforms:
+\begin{itemize}[leftmargin=2cm]
+    \item Telegram for Android (v10.x)
+    \item Telegram Desktop (Windows)
+    \item Telegram Web (browser-based)
+\end{itemize}
+All platforms rendered HTML-formatted messages, inline keyboards, and callback responses correctly.
+
+
+% ============================================================
+% CHAPTER 7: RESULTS
+% ============================================================
+\chapter{Results}
+This chapter presents the operational results of the Senitel system through screenshots and data captured during testing sessions.
+
+\section{Service Status}
+After successful deployment, all four Senitel services run as active systemd units.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img01.png}
+    \caption{Senitel Service Status --- All Services Active}
+\end{figure}
+
+\section{Telegram Bot Interface}
+
+\subsection{Help Command and Inline Menu}
+The \texttt{/help} command displays the full command list with an inline keyboard for quick navigation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img02.png}
+    \caption{Telegram Bot --- Help Command with Inline Keyboard}
+\end{figure}
+
+\subsection{System Status Command}
+The \texttt{/status} command shows real-time service states, alert counts, and blocked IP counts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img03.png}
+    \caption{Telegram Bot --- System Status Response}
+\end{figure}
+
+\subsection{Self-Test Results}
+The \texttt{/test} command performs deep diagnostics including service checks, rule file validation, and custom rule count.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img04.png}
+    \caption{Telegram Bot --- Self-Test Diagnostic Output}
+\end{figure}
+
+\section{Attack Detection Results}
+
+\subsection{Port Scan Detection}
+An Nmap SYN scan from the attack machine triggered the custom port scan signature (SID~9000001).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img05.png}
+    \caption{Nmap SYN Scan Alert in Telegram}
+\end{figure}
+
+\subsection{Alert Batch Summary}
+When multiple alerts arrive within a 5-second window, the monitor sends a consolidated batch summary.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img06.png}
+    \caption{Batched Alert Summary Notification}
+\end{figure}
+
+\subsection{SSH Brute Force Detection}
+An SSH brute-force attack using Hydra triggered SID~9000002, and the attacker IP reached the auto-block threshold.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img07.png}
+    \caption{SSH Brute Force Alert with Auto-Block Notification}
+\end{figure}
+
+\section{IP Blocking Results}
+
+\subsection{Blocked IP List}
+The \texttt{/blocked} command displays all blocked IPs with ban expiry times and inline unban buttons.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img08.png}
+    \caption{Blocked IP List with Unban Buttons}
+\end{figure}
+
+\subsection{Successful Unban Operation}
+An operator unbanning an IP via the inline button or \texttt{/unban} command.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img09.png}
+    \caption{Successful IP Unban via Telegram}
+\end{figure}
+
+\section{Top Attackers Report}
+The \texttt{/topattackers} command shows the most active attacking IPs with GeoIP location data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img10.png}
+    \caption{Top 5 Attackers Report with GeoIP}
+\end{figure}
+
+\section{Real-Time Terminal Watch}
+The \texttt{senitel-watch} CLI command provides a live terminal feed of Suricata alerts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img11.png}
+    \caption{senitel-watch Terminal Output During Attack}
+\end{figure}
+
+\section{Health Monitoring}
+The bot automatically detects service failures and sends health alerts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img12.png}
+    \caption{Automatic Health Alert Notification}
+\end{figure}
+
+\section{Statistics Summary}
+The \texttt{/stats} command provides aggregate attack statistics.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img13.png}
+    \caption{Attack Statistics Summary}
+\end{figure}
+
+
+% ============================================================
+% CHAPTER 8: USER MANUAL
+% ============================================================
+\chapter{User Manual}
+
+\section{Installation}
+\subsection{Prerequisites}
+\begin{itemize}[leftmargin=2cm]
+    \item Ubuntu 22.04 LTS or newer (physical host or virtual machine)
+    \item Root or sudo access
+    \item Internet connectivity from the deployment host
+    \item Telegram bot token from \texttt{@BotFather}
+    \item Telegram chat ID
+\end{itemize}
+
+\subsection{Obtaining Telegram Credentials}
+\begin{enumerate}[label=\arabic*., leftmargin=2cm]
+    \item Open Telegram and search for \texttt{@BotFather}.
+    \item Send \texttt{/newbot} and follow the prompts to create a bot.
+    \item Copy the bot token (format: \texttt{123456789:ABCdef\ldots}).
+    \item Start a chat with your bot and send any message.
+    \item Visit \texttt{https://api.telegram.org/bot<TOKEN>/getUpdates}.
+    \item Find \texttt{"chat":\{"id": XXXXXXX\}} --- this is your Chat ID.
+\end{enumerate}
+
+\subsection{Running the Installer}
+\begin{lstlisting}[style=bashstyle, caption={Running Senitel Setup}, label={lst:run_setup}]
+# Copy project files to the target machine
+# Navigate to the project directory
+sudo bash setup.sh
+\end{lstlisting}
+
+The installer will prompt for:
+\begin{itemize}[leftmargin=2cm]
+    \item Telegram bot token
+    \item Telegram chat ID
+    \item HOME\_NET subnet (e.g., \texttt{192.168.1.0/24})
+    \item Network interface name (e.g., \texttt{ens33})
+    \item Whitelisted IPs (comma-separated)
+\end{itemize}
+
+\section{Daily Operations}
+
+\subsection{Starting and Stopping Services}
+\begin{lstlisting}[style=bashstyle, caption={Service Control Commands}, label={lst:service_control}]
+# Using Senitel helper commands
+senitel-start        # Start all services
+senitel-stop         # Stop all services safely
+senitel-restart      # Restart all services
+senitel-status       # Show service status
+
+# Using systemctl directly
+sudo systemctl start suricata fail2ban senitel-monitor senitel-bot
+sudo systemctl stop senitel-monitor senitel-bot
+\end{lstlisting}
+
+\subsection{Telegram Bot Commands}
+\begin{table}[H]
+    \centering
+    \caption{Complete Telegram Command Reference}
+    \label{tab:telegram_commands}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Command} & \textbf{Description} \\
+        \midrule
+        \texttt{/help}             & Display command center with inline navigation buttons \\
+        \texttt{/status}           & Show service status, alert counts, and blocked IP count \\
+        \texttt{/stats}            & Display aggregate alert statistics with top attacker/signature \\
+        \texttt{/blocked}          & List blocked IPs with expiry times, fail2ban jail counts \\
+        \texttt{/unban <ip>}       & Remove IP from iptables, blocklist, and fail2ban \\
+        \texttt{/recent}           & Show last 5 actionable alerts with GeoIP labels \\
+        \texttt{/topattackers}     & Display top 5 attacking IPs with GeoIP and alert counts \\
+        \texttt{/banlist}          & Alias for \texttt{/blocked} \\
+        \texttt{/reload}           & Reload Suricata detection rules live \\
+        \texttt{/test}             & Deep system diagnostics (services, files, rule count) \\
+        \texttt{/health}           & Quick runtime health check of all services \\
+        \texttt{/senitel\_start}   & Start core services (Suricata, fail2ban, Monitor) \\
+        \texttt{/senitel\_stop}    & Stop core services (bot remains online) \\
+        \texttt{/senitel\_status}  & Show core service status only \\
+        \texttt{/senitel\_restart} & Restart core services with safe Suricata shutdown \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Monitoring Real-Time Alerts}
+\begin{lstlisting}[style=bashstyle, caption={Real-Time Alert Monitoring}, label={lst:realtime_watch}]
+# Terminal-based live alert feed
+senitel-watch
+
+# Output format:
+# [timestamp] ALERT sev=1 192.168.1.100 -> 192.168.1.50 TCP | PORT SCAN DETECTED
+\end{lstlisting}
+
+\section{Configuration Tuning}
+Edit the runtime configuration file:
+\begin{lstlisting}[style=bashstyle, caption={Editing Senitel Configuration}, label={lst:edit_config}]
+sudo nano /opt/senitel/config.env
+\end{lstlisting}
+
+\begin{table}[H]
+    \centering
+    \caption{Key Configuration Parameters}
+    \label{tab:config_params}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Parameter} & \textbf{Default} & \textbf{Description} \\
+        \midrule
+        \texttt{ALERT\_BATCH\_WINDOW}    & 5        & Seconds to batch alerts before sending \\
+        \texttt{BLOCK\_THRESHOLD}        & 5        & Alerts before auto-blocking source IP \\
+        \texttt{BAN\_DURATION}           & 86400    & Ban duration in seconds (24 hours) \\
+        \texttt{HEALTH\_CHECK\_INTERVAL} & 60       & Seconds between health checks \\
+        \texttt{ALERT\_SEVERITY}         & 1,2,3    & Comma-separated severity levels to alert on \\
+        \texttt{WHITELIST\_IPS}          & (auto)   & Comma-separated IPs exempt from blocking \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+After any configuration change:
+\begin{lstlisting}[style=bashstyle, caption={Applying Configuration Changes}, label={lst:apply_config}]
+sudo systemctl restart senitel-monitor senitel-bot
+\end{lstlisting}
+
+\section{Troubleshooting}
+
+\begin{table}[H]
+    \centering
+    \caption{Troubleshooting Quick Reference}
+    \label{tab:troubleshooting}
+    \begin{tabularx}{\textwidth}{X X}
+        \toprule
+        \textbf{Problem} & \textbf{Solution} \\
+        \midrule
+        Bot does not respond         & Check \texttt{BOT\_TOKEN}, \texttt{CHAT\_ID} in config.env; restart bot \\
+        No alerts in Telegram        & Verify Suricata is active; check \texttt{ALERT\_SEVERITY}; inspect monitor.log \\
+        IP stays blocked             & Check \texttt{BAN\_DURATION}; manually \texttt{/unban <ip>} \\
+        GeoIP labels missing         & Install GeoLite2 MMDB; verify \texttt{GEOIP\_DB\_PATH} \\
+        Services crash on startup    & Check logs: \texttt{journalctl -u senitel-monitor -n 100} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+% ============================================================
+% CHAPTER 9: DISCUSSION AND FUTURE SCOPE
+% ============================================================
+\chapter{Discussion and Future Scope}
+
+\section{Discussion}
+The Senitel project successfully demonstrates that a portable IDS with Telegram-based remote administration is both technically feasible and practically useful for real-world network security deployments.
+
+\subsection{Architecture Evolution}
+The most significant engineering decision during development was our adoption of passive af-packet IDS mode over inline IPS mode. While inline operation provides true packet-level prevention, it introduced critical control-plane instability during our testing:
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Operator lockouts:} All network traffic, including Telegram Bot API requests, was intercepted for inspection. A processing delay or crash would sever the operator's command channel.
+    \item \textbf{SSH failures:} Administrative SSH sessions experienced intermittent drops during high-alert conditions.
+    \item \textbf{False positives:} Decoder-noise alerts from Suricata's Ethertype parser generated hundreds of non-actionable notifications per minute.
+\end{itemize}
+
+The IDS-first redesign eliminated these failure modes while preserving effective blocking through the post-detection iptables enforcement pipeline.
+
+\subsection{Alert Batching Effectiveness}
+Before implementing alert batching, a single Nmap scan could generate 50--100 individual Telegram messages within seconds. The 5-second batch window reduced this to 1--3 consolidated summary messages per scan event, dramatically improving operator experience without sacrificing alert coverage.
+
+\subsection{Dual Blocking Strategy}
+The combination of Senitel's threshold-based blocking (5~alerts \textrightarrow{} 24-hour ban) with fail2ban's independent enforcement (3~alerts in 60s \textrightarrow{} 1-hour ban) provides defense-in-depth. This dual-layer approach ensures that even if one blocking mechanism fails, the other continues to protect the host.
+
+\section{Limitations}
+\begin{enumerate}[label=\arabic*., leftmargin=2cm]
+    \item \textbf{No inline packet prevention:} The current profile does not drop packets in-flight; blocking is post-detection via iptables rules applied to subsequent connections.
+    \item \textbf{Encrypted traffic blindness:} Suricata cannot inspect encrypted TLS payloads without additional proxy or decryption infrastructure.
+    \item \textbf{Telegram dependency:} Alert delivery requires external internet access to the Telegram API; network outages will delay notifications.
+    \item \textbf{Single-host scope:} Senitel monitors one network interface on one host; distributed multi-sensor coordination is not implemented.
+    \item \textbf{Rule maintenance:} Custom signature effectiveness depends on regular updates to address evolving attack techniques.
+\end{enumerate}
+
+\section{Future Enhancements}
+
+\begin{table}[H]
+    \centering
+    \caption{Proposed Future Enhancements}
+    \label{tab:future_work}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Priority} & \textbf{Enhancement} & \textbf{Description} \\
+        \midrule
+        High   & Web Dashboard          & Real-time web-based monitoring interface with charts \\
+        High   & MITRE ATT\&CK Mapping  & Map detection rules to MITRE ATT\&CK framework techniques \\
+        Medium & Machine Learning       & Anomaly-based detection for zero-day threat identification \\
+        Medium & Multi-Sensor Support   & Distributed deployment with centralized alerting \\
+        Medium & TLS Inspection         & Integration with SSL/TLS proxy for encrypted traffic analysis \\
+        Medium & Report Export          & Automated PDF/CSV incident report generation \\
+        Low    & Rate Limiting          & Command cooldown to prevent Telegram API abuse \\
+        Low    & Alert Deduplication    & Suppress repeated identical alerts within time windows \\
+        Low    & Webhook Mode           & Replace long-polling with Telegram webhooks for lower latency \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+\chapter*{Conclusion}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+We have developed Senitel into a stable, portable IDS-first incident detection and response platform suitable for diverse deployment scenarios. The project achieved all its stated objectives:
+
+\begin{enumerate}[label=\arabic*., leftmargin=2cm]
+    \item \textbf{Comprehensive Detection:} Suricata was deployed with the Emerging Threats Open ruleset (65,000+ signatures) supplemented by 26~custom rules covering 10~attack categories including port scans, brute-force attacks, web application exploits, and known CVEs.
+
+    \item \textbf{Real-Time Alerting:} The monitor service processes Suricata's event stream and delivers batched, concise notifications to Telegram with GeoIP attacker geolocation, reducing alert fatigue while maintaining coverage.
+
+    \item \textbf{Automated Response:} Threshold-based auto-blocking with configurable 24-hour ban expiry, supplemented by fail2ban's independent enforcement layer, provides effective automated incident response.
+
+    \item \textbf{Operator-Friendly Interface:} The Telegram bot provides 14~administration commands with inline keyboard navigation, enabling full remote system management from a mobile device.
+
+    \item \textbf{Deployment Reliability:} The 676-line automated installer enables single-command deployment with configuration persistence, input validation, and clean baseline initialization.
+
+    \item \textbf{Operational Stability:} The IDS-first architecture eliminates control-plane lockout risks associated with inline IPS configurations, ensuring reliable operation across diverse deployment environments.
+\end{enumerate}
+
+Our work demonstrates that effective network threat detection and response can be achieved with open-source tools and a well-designed architecture that prioritizes operational reliability alongside security effectiveness. The project provides a solid foundation for future enhancements including web-based dashboards, machine learning integration, and multi-sensor distributed deployments.
+
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2cm]
+    \item Open Information Security Foundation (OISF), ``Suricata --- Open Source IDS/IPS/NSM Engine,'' \textit{suricata.io}, 2024. [Online]. Available: \url{https://suricata.io/}
+
+    \item Proofpoint Inc., ``Emerging Threats Open Ruleset,'' \textit{rules.emergingthreats.net}, 2024. [Online]. Available: \url{https://rules.emergingthreats.net/open/}
+
+    \item Telegram, ``Telegram Bot API Documentation,'' \textit{core.telegram.org}, 2024. [Online]. Available: \url{https://core.telegram.org/bots/api}
+
+    \item fail2ban Project, ``fail2ban --- Ban hosts that cause multiple authentication errors,'' \textit{fail2ban.org}, 2024. [Online]. Available: \url{https://www.fail2ban.org/}
+
+    \item Netfilter Project, ``iptables --- Linux kernel packet filter,'' \textit{netfilter.org}, 2024. [Online]. Available: \url{https://www.netfilter.org/}
+
+    \item MaxMind Inc., ``GeoLite2 Free Geolocation Data,'' \textit{dev.maxmind.com}, 2024. [Online]. Available: \url{https://dev.maxmind.com/geoip/geolite2-free-geolocation-data}
+
+    \item D.~E.~Denning, ``An Intrusion-Detection Model,'' \textit{IEEE Transactions on Software Engineering}, vol.~SE-13, no.~2, pp.~222--232, Feb.~1987.
+
+    \item J.~P.~Anderson, ``Computer Security Threat Monitoring and Surveillance,'' James P.\ Anderson Company, Fort Washington, PA, Tech.\ Rep., Apr.~1980.
+
+    \item A.~Shabtai, U.~Kanonov, Y.~Elovici, C.~Glezer, and Y.~Weiss, ``Intrusion detection for mobile devices using the knowledge-based, temporal abstraction method,'' \textit{Journal of Systems and Software}, vol.~83, no.~8, pp.~1524--1537, 2010.
+
+    \item Canonical Ltd., ``Ubuntu 22.04 LTS (Jammy Jellyfish),'' \textit{ubuntu.com}, 2022. [Online]. Available: \url{https://releases.ubuntu.com/22.04/}
+
+    \item VMware Inc., ``VMware Workstation Pro Documentation,'' \textit{docs.vmware.com}, 2024. [Online]. Available: \url{https://docs.vmware.com/en/VMware-Workstation-Pro/}
+
+    \item Python Software Foundation, ``Python 3.10 Documentation,'' \textit{docs.python.org}, 2024. [Online]. Available: \url{https://docs.python.org/3.10/}
+
+    \item IBM Security, ``X-Force Threat Intelligence Index 2025,'' \textit{ibm.com}, 2025. [Online]. Available: \url{https://www.ibm.com/reports/threat-intelligence}
+
+    \item MITRE Corporation, ``MITRE ATT\&CK Framework,'' \textit{attack.mitre.org}, 2024. [Online]. Available: \url{https://attack.mitre.org/}
+
+    \item OISF, ``Suricata User Guide --- af-packet,'' \textit{docs.suricata.io}, 2024. [Online]. Available: \url{https://docs.suricata.io/en/latest/configuration/af-packet.html}
+\end{enumerate}
+
+
+% ============================================================
+% APPENDIX (Optional)
+% ============================================================
+\appendix
+\chapter{Configuration File Reference}
+
+\section{Runtime Configuration (\texttt{config.env})}
+\begin{lstlisting}[style=codestyle, caption={Complete config.env Reference}, label={lst:config_env_ref}, language={}]
+BOT_TOKEN="<Your Telegram Bot Token>"
+CHAT_ID="<Your Telegram Chat ID>"
+HOME_NET="192.168.1.0/24"
+IFACE="ens33"
+EVE_LOG="/var/log/suricata/eve.json"
+BLOCKED_IPS_FILE="/opt/senitel/blocked_ips.json"
+LOG_FILE="/opt/senitel/bot.log"
+MONITOR_LOG_FILE="/opt/senitel/monitor.log"
+MONITOR_OFFSET_FILE="/opt/senitel/monitor.offset"
+SURICATA_RULES_FILE="/var/lib/suricata/rules/local.rules"
+SURICATA_SERVICE="suricata"
+MONITOR_SERVICE="senitel-monitor"
+BOT_SERVICE="senitel-bot"
+FAIL2BAN_SERVICE="fail2ban"
+ALERT_BATCH_WINDOW="5"
+BLOCK_THRESHOLD="5"
+BAN_DURATION="86400"
+HEALTH_CHECK_INTERVAL="60"
+ALERT_SEVERITY="1,2,3"
+GEOIP_DB_PATH="/usr/share/GeoIP/GeoLite2-Country.mmdb"
+WHITELIST_IPS="127.0.0.1,192.168.1.1"
+LOCAL_IP_REFRESH_INTERVAL="60"
+\end{lstlisting}
+
+\section{Systemd Service Files}
+\begin{lstlisting}[style=codestyle, caption={senitel-monitor.service}, label={lst:monitor_service}, language={}]
+[Unit]
+Description=Senitel IPS Alert Monitor
+After=suricata.service network.target
+
+[Service]
+EnvironmentFile=-/opt/senitel/config.env
+ExecStart=/usr/bin/python3 /opt/senitel/monitor.py
+Restart=always
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+\end{lstlisting}
+
+\begin{lstlisting}[style=codestyle, caption={senitel-bot.service}, label={lst:bot_service}, language={}]
+[Unit]
+Description=Senitel Telegram Command Bot
+After=suricata.service network.target
+
+[Service]
+EnvironmentFile=-/opt/senitel/config.env
+ExecStart=/usr/bin/python3 /opt/senitel/bot.py
+Restart=always
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+\end{lstlisting}
+
+\section{fail2ban Configuration}
+\begin{lstlisting}[style=codestyle, caption={fail2ban Filter (\texttt{suricata.conf})}, label={lst:f2b_filter}, language={}]
+[Definition]
+failregex = .*"src_ip":"<HOST>".*"event_type":"alert".*
+ignoreregex =
+\end{lstlisting}
+
+\begin{lstlisting}[style=codestyle, caption={fail2ban Jail (\texttt{suricata.conf})}, label={lst:f2b_jail}, language={}]
+[suricata]
+enabled   = true
+filter    = suricata
+logpath   = /var/log/suricata/eve.json
+maxretry  = 3
+findtime  = 60
+bantime   = 3600
+action    = iptables-allports
+\end{lstlisting}
+
+
+\end{document}

@@ -1,0 +1,57 @@
+# ============================================
+# LOCAL CUSTOM IPS RULES
+# ============================================
+
+# --- PORT SCAN DETECTION ---
+drop tcp any any -> $HOME_NET any (msg:"PORT SCAN DETECTED"; flags:S; threshold: type threshold, track by_src, count 10, seconds 10; classtype:network-scan; sid:9000001; rev:2;)
+
+# --- SSH BRUTE FORCE ---
+drop tcp any any -> $HOME_NET 22 (msg:"SSH BRUTE FORCE ATTEMPT"; flow:to_server; threshold: type threshold, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:9000002; rev:1;)
+
+# --- FTP BRUTE FORCE ---
+drop tcp any any -> $HOME_NET 21 (msg:"FTP BRUTE FORCE ATTEMPT"; flow:to_server,established; content:"USER"; threshold: type threshold, track by_src, count 5, seconds 30; sid:9000003; rev:1;)
+
+# --- SQL INJECTION ---
+drop http any any -> $HOME_NET any (msg:"SQL INJECTION - UNION SELECT"; flow:to_server,established; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:9000004; rev:1;)
+drop http any any -> $HOME_NET any (msg:"SQL INJECTION - OR 1=1"; flow:to_server,established; http.uri; content:"' OR '1'='1"; classtype:web-application-attack; sid:9000005; rev:1;)
+drop http any any -> $HOME_NET any (msg:"SQL INJECTION - DROP TABLE"; flow:to_server,established; http.uri; content:"drop table"; nocase; classtype:web-application-attack; sid:9000006; rev:1;)
+drop http any any -> $HOME_NET any (msg:"SQL INJECTION - SLEEP BASED"; flow:to_server,established; http.uri; content:"sleep("; nocase; classtype:web-application-attack; sid:9000007; rev:1;)
+
+# --- XSS ATTACKS ---
+drop http any any -> $HOME_NET any (msg:"XSS ATTACK - SCRIPT TAG"; flow:to_server,established; http.uri; content:"<script>"; nocase; classtype:web-application-attack; sid:9000008; rev:1;)
+drop http any any -> $HOME_NET any (msg:"XSS ATTACK - ONERROR"; flow:to_server,established; http.uri; content:"onerror="; nocase; sid:9000009; rev:1;)
+drop http any any -> $HOME_NET any (msg:"XSS ATTACK - JAVASCRIPT URI"; flow:to_server,established; http.uri; content:"javascript:"; nocase; sid:9000010; rev:1;)
+
+# --- DIRECTORY TRAVERSAL ---
+drop http any any -> $HOME_NET any (msg:"DIRECTORY TRAVERSAL ATTEMPT"; flow:to_server,established; http.uri; content:"../"; classtype:web-application-attack; sid:9000011; rev:1;)
+drop http any any -> $HOME_NET any (msg:"DIRECTORY TRAVERSAL - ETC PASSWD"; flow:to_server,established; http.uri; content:"/etc/passwd"; classtype:web-application-attack; sid:9000012; rev:1;)
+
+# --- COMMAND INJECTION ---
+drop http any any -> $HOME_NET any (msg:"COMMAND INJECTION ATTEMPT"; flow:to_server,established; http.uri; content:"\;cat "; nocase; classtype:web-application-attack; sid:9000013; rev:2;)
+drop http any any -> $HOME_NET any (msg:"COMMAND INJECTION - WGET"; flow:to_server,established; http.uri; content:"\;wget "; nocase; sid:9000014; rev:2;)
+
+# --- NMAP SCAN SIGNATURES ---
+drop tcp any any -> $HOME_NET any (msg:"NMAP SYN SCAN"; flags:S; flow:stateless; threshold: type threshold, track by_src, count 8, seconds 10; classtype:network-scan; sid:9000015; rev:2;)
+drop tcp any any -> $HOME_NET any (msg:"NMAP NULL SCAN"; flags:0; flow:stateless; threshold: type threshold, track by_src, count 3, seconds 10; classtype:network-scan; sid:9000016; rev:2;)
+drop tcp any any -> $HOME_NET any (msg:"NMAP XMAS SCAN"; flags:FPU; flow:stateless; threshold: type threshold, track by_src, count 3, seconds 10; classtype:network-scan; sid:9000017; rev:2;)
+
+# --- ICMP FLOOD ---
+drop icmp any any -> $HOME_NET any (msg:"ICMP FLOOD ATTACK"; threshold: type threshold, track by_src, count 50, seconds 5; classtype:denial-of-service; sid:9000018; rev:1;)
+
+# --- COMMON MALWARE / C2 PORTS ---
+drop tcp any any -> $HOME_NET 4444  (msg:"METASPLOIT DEFAULT LISTENER PORT"; classtype:trojan-activity; sid:9000019; rev:1;)
+drop tcp any any -> $HOME_NET 1337  (msg:"COMMON BACKDOOR PORT 1337"; classtype:trojan-activity; sid:9000020; rev:1;)
+drop tcp any any -> $HOME_NET 31337 (msg:"COMMON BACKDOOR PORT 31337 (elitE)"; classtype:trojan-activity; sid:9000021; rev:1;)
+drop tcp any any -> $HOME_NET 5554  (msg:"SASSER WORM PORT"; classtype:trojan-activity; sid:9000022; rev:1;)
+
+# --- RDP BRUTE FORCE ---
+drop tcp any any -> $HOME_NET 3389 (msg:"RDP BRUTE FORCE ATTEMPT"; flow:to_server; threshold: type threshold, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:9000023; rev:1;)
+
+# --- TELNET BRUTE FORCE ---
+drop tcp any any -> $HOME_NET 23 (msg:"TELNET BRUTE FORCE"; flow:to_server; threshold: type threshold, track by_src, count 5, seconds 30; sid:9000024; rev:1;)
+
+# --- LOG4SHELL (CVE-2021-44228) ---
+drop http any any -> $HOME_NET any (msg:"LOG4SHELL JNDI EXPLOIT ATTEMPT"; flow:to_server,established; content:"${jndi:"; nocase; classtype:web-application-attack; sid:9000025; rev:1;)
+
+# --- SHELLSHOCK (CVE-2014-6271) ---
+drop http any any -> $HOME_NET any (msg:"SHELLSHOCK BASH EXPLOIT"; flow:to_server,established; http.header; content:"() {"; classtype:web-application-attack; sid:9000026; rev:1;)
